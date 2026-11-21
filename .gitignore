@@ -1,31 +1,19 @@
-# Python
-__pycache__/
+﻿# Python / Backend
+backend/.venv/
+**/__pycache__/
 *.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-*.egg-info/
 .pytest_cache/
 
-# Environment variables
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Secrets & Environment
 .env
 backend/.env
 frontend/.env
 
-# Frontend
-frontend/node_modules/
-frontend/dist/
-
-# Datasets & Model Caches
-backend/datasets/*
-!backend/datasets/.gitkeep
-*.pt
-*.bin
-*.onnx
-
-# OS & IDE
+# OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
-.idea/

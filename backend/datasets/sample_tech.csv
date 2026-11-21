@@ -1,0 +1,4 @@
+﻿source_term,target_term,source_lang,target_lang,context_note
+gradient descent,ग्रेडिएंट डिसेंट,en,hi,ML optimization algorithm
+backpropagation,बैकप्रोपेगेशन,en,hi,Neural network training
+gradient descent,ग्रेडिएंट डिसेंट,en,hi,Duplicate row to test deduplication
