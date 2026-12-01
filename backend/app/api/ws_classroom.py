@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import json
 from uuid import UUID
 
@@ -10,12 +10,10 @@ from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models.classroom import Classroom, ClassroomParticipant, RoomStatus
 from app.models.user import User, UserRole
+from app.services.asr import StreamingVADBuffer
 from app.websockets.manager import manager
 
 router = APIRouter(tags=["Real-Time WebSocket"])
-
-# 16kHz * 2 bytes/sample (PCM16) * 2.5 seconds = 80,000 bytes
-AUDIO_CHUNK_BYTES = 80_000
 
 
 def _authenticate_ws(token: str, db: Session) -> User | None:
@@ -55,7 +53,6 @@ async def classroom_websocket(
 
     is_host = classroom.host_id == user.id or user.role == UserRole.ADMIN
 
-    # --- TEACHER / HOST FLOW ---
     if is_host:
         await manager.connect_teacher(
             websocket=websocket,
@@ -63,7 +60,7 @@ async def classroom_websocket(
             domain_id=classroom.domain_id,
             source_language=classroom.source_language,
         )
-        audio_buffer = bytearray()
+        vad_buffer = StreamingVADBuffer()
 
         try:
             while True:
@@ -72,27 +69,33 @@ async def classroom_websocket(
                 if message["type"] == "websocket.disconnect":
                     break
 
-                # 1. Binary 16kHz PCM16 audio stream from browser mic
                 if message.get("bytes"):
-                    audio_buffer.extend(message["bytes"])
-                    if len(audio_buffer) >= AUDIO_CHUNK_BYTES:
-                        pcm_chunk = bytes(audio_buffer)
-                        audio_buffer.clear()
-
-                        asr = await manager.get_asr()
+                    asr = await manager.get_asr()
+                    candidate_pcm = await asyncio.to_thread(
+                        vad_buffer.push_frame,
+                        message["bytes"],
+                        asr,
+                    )
+                    if candidate_pcm:
+                        context_prompt = manager.get_context_prompt(classroom.id)
                         asr_res = await asyncio.to_thread(
                             asr.transcribe_pcm16,
-                            pcm_chunk,
+                            candidate_pcm,
                             classroom.source_language,
+                            context_prompt,
                         )
-                        if asr_res.has_speech and asr_res.text:
+                        if not asr_res.has_speech or not asr_res.text:
+                            vad_buffer.flush()
+                        elif vad_buffer.should_hold_clause(asr_res.text):
+                            continue
+                        else:
+                            vad_buffer.flush()
                             await manager.process_and_broadcast_text(
                                 classroom_id=classroom.id,
                                 original_text=asr_res.text,
                                 db=db,
                             )
 
-                # 2. JSON control/text messages (flush audio or direct text test)
                 elif message.get("text"):
                     try:
                         data = json.loads(message["text"])
@@ -106,14 +109,15 @@ async def classroom_websocket(
                             original_text=str(data["text"]),
                             db=db,
                         )
-                    elif msg_type == "flush" and audio_buffer:
-                        pcm_chunk = bytes(audio_buffer)
-                        audio_buffer.clear()
+                    elif msg_type == "flush" and vad_buffer.in_speech:
+                        pcm_chunk = vad_buffer.flush()
                         asr = await manager.get_asr()
+                        context_prompt = manager.get_context_prompt(classroom.id)
                         asr_res = await asyncio.to_thread(
                             asr.transcribe_pcm16,
                             pcm_chunk,
                             classroom.source_language,
+                            context_prompt,
                         )
                         if asr_res.has_speech and asr_res.text:
                             await manager.process_and_broadcast_text(
@@ -128,7 +132,6 @@ async def classroom_websocket(
             manager.disconnect_teacher(classroom.id, websocket)
         return
 
-    # --- STUDENT / PARTICIPANT FLOW ---
     participant = db.scalar(
         select(ClassroomParticipant).where(
             ClassroomParticipant.classroom_id == classroom.id,

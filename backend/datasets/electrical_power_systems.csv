@@ -1,0 +1,55 @@
+source_term,target_term,source_lang,target_lang,context_note
+power system,power system,en,hi,Preserve electrical_power_systems terminology
+three-phase power,three-phase power,en,hi,Preserve electrical_power_systems terminology
+alternating current,alternating current,en,hi,Preserve electrical_power_systems terminology
+direct current,direct current,en,hi,Preserve electrical_power_systems terminology
+transformer,transformer,en,hi,Preserve electrical_power_systems terminology
+step-up transformer,step-up transformer,en,hi,Preserve electrical_power_systems terminology
+step-down transformer,step-down transformer,en,hi,Preserve electrical_power_systems terminology
+induction motor,induction motor,en,hi,Preserve electrical_power_systems terminology
+synchronous motor,synchronous motor,en,hi,Preserve electrical_power_systems terminology
+brushless DC motor,brushless DC motor,en,hi,Preserve electrical_power_systems terminology
+BLDC,BLDC,en,hi,Preserve electrical_power_systems terminology
+servo motor,servo motor,en,hi,Preserve electrical_power_systems terminology
+stepper motor,stepper motor,en,hi,Preserve electrical_power_systems terminology
+armature,armature,en,hi,Preserve electrical_power_systems terminology
+stator,stator,en,hi,Preserve electrical_power_systems terminology
+rotor,rotor,en,hi,Preserve electrical_power_systems terminology
+commutator,commutator,en,hi,Preserve electrical_power_systems terminology
+power factor,power factor,en,hi,Preserve electrical_power_systems terminology
+reactive power,reactive power,en,hi,Preserve electrical_power_systems terminology
+apparent power,apparent power,en,hi,Preserve electrical_power_systems terminology
+harmonic distortion,harmonic distortion,en,hi,Preserve electrical_power_systems terminology
+THD,THD,en,hi,Preserve electrical_power_systems terminology
+inverter,inverter,en,hi,Preserve electrical_power_systems terminology
+rectifier,rectifier,en,hi,Preserve electrical_power_systems terminology
+chopper circuit,chopper circuit,en,hi,Preserve electrical_power_systems terminology
+IGBT,IGBT,en,hi,Preserve electrical_power_systems terminology
+thyristor,thyristor,en,hi,Preserve electrical_power_systems terminology
+SCR,SCR,en,hi,Preserve electrical_power_systems terminology
+buck converter,buck converter,en,hi,Preserve electrical_power_systems terminology
+boost converter,boost converter,en,hi,Preserve electrical_power_systems terminology
+smart grid,smart grid,en,hi,Preserve electrical_power_systems terminology
+microgrid,microgrid,en,hi,Preserve electrical_power_systems terminology
+substation,substation,en,hi,Preserve electrical_power_systems terminology
+switchgear,switchgear,en,hi,Preserve electrical_power_systems terminology
+circuit breaker,circuit breaker,en,hi,Preserve electrical_power_systems terminology
+relay protection,relay protection,en,hi,Preserve electrical_power_systems terminology
+transmission line,transmission line,en,hi,Preserve electrical_power_systems terminology
+load flow analysis,load flow analysis,en,hi,Preserve electrical_power_systems terminology
+fault analysis,fault analysis,en,hi,Preserve electrical_power_systems terminology
+SCADA,SCADA,en,hi,Preserve electrical_power_systems terminology
+PLC,PLC,en,hi,Preserve electrical_power_systems terminology
+programmable logic controller,programmable logic controller,en,hi,Preserve electrical_power_systems terminology
+control system,control system,en,hi,Preserve electrical_power_systems terminology
+PID controller,PID controller,en,hi,Preserve electrical_power_systems terminology
+transfer function,transfer function,en,hi,Preserve electrical_power_systems terminology
+Bode plot,Bode plot,en,hi,Preserve electrical_power_systems terminology
+Nyquist plot,Nyquist plot,en,hi,Preserve electrical_power_systems terminology
+root locus,root locus,en,hi,Preserve electrical_power_systems terminology
+state-space model,state-space model,en,hi,Preserve electrical_power_systems terminology
+photovoltaic cell,photovoltaic cell,en,hi,Preserve electrical_power_systems terminology
+MPPT,MPPT,en,hi,Preserve electrical_power_systems terminology
+maximum power point tracking,maximum power point tracking,en,hi,Preserve electrical_power_systems terminology
+battery management system,battery management system,en,hi,Preserve electrical_power_systems terminology
+BMS,BMS,en,hi,Preserve electrical_power_systems terminology

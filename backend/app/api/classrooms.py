@@ -1,3 +1,4 @@
+import asyncio
 import secrets
 from uuid import UUID
 
@@ -13,10 +14,14 @@ from app.schemas.classroom import (
     ClassroomCreate,
     ClassroomJoin,
     ClassroomResponse,
+    ClassroomSummaryResponse,
     DomainResponse,
     ParticipantResponse,
     TargetLanguageUpdate,
 )
+from app.services.glossary_matcher import DomainGlossaryMatcher
+from app.services.summarizer import session_summarizer
+from app.websockets.manager import manager
 
 router = APIRouter(tags=["Classrooms & Domains"])
 
@@ -174,7 +179,7 @@ def start_classroom(
 
 
 @router.post("/classrooms/{classroom_id}/stop", response_model=ClassroomResponse)
-def stop_classroom(
+async def stop_classroom(
     classroom_id: UUID,
     db: Session = Depends(get_db),
     current_user: User = Depends(require_roles(UserRole.TEACHER, UserRole.ADMIN)),
@@ -185,10 +190,101 @@ def stop_classroom(
     if current_user.role != UserRole.ADMIN and classroom.host_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only the host teacher can stop this room.")
 
+    summary_result = session_summarizer.generate_summary(str(classroom.id), max_bullets=5)
+    classroom.summary = summary_result["summary_text"] or None
+    classroom.key_terms = summary_result["key_terms"]
     classroom.status = RoomStatus.ENDED
     db.commit()
     db.refresh(classroom)
+
+    await manager.broadcast_room_event(
+        classroom.id,
+        {
+            "type": "session_summary",
+            "bullets": summary_result["bullets"],
+            "key_terms": summary_result["key_terms"],
+            "utterance_count": summary_result["utterance_count"],
+            "summary_text": summary_result["summary_text"],
+        },
+    )
+    session_summarizer.clear(str(classroom.id))
     return classroom
+
+
+@router.get("/classrooms/{classroom_id}/summary", response_model=ClassroomSummaryResponse)
+async def get_classroom_summary(
+    classroom_id: UUID,
+    target_lang: str | None = None,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> ClassroomSummaryResponse:
+    classroom = db.get(Classroom, classroom_id)
+    if not classroom:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Classroom not found.")
+
+    is_host_or_admin = current_user.role == UserRole.ADMIN or classroom.host_id == current_user.id
+    participant = None
+    if not is_host_or_admin:
+        participant = db.scalar(
+            select(ClassroomParticipant).where(
+                ClassroomParticipant.classroom_id == classroom.id,
+                ClassroomParticipant.user_id == current_user.id,
+            )
+        )
+        if not participant:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You are not a member of this classroom.",
+            )
+
+    if classroom.status == RoomStatus.LIVE:
+        data = session_summarizer.generate_summary(str(classroom.id), max_bullets=5)
+        bullets = data["bullets"]
+        key_terms = data["key_terms"]
+        utterance_count = data["utterance_count"]
+    else:
+        raw = classroom.summary or ""
+        bullets = [
+            line[2:].strip() if line.startswith("- ") else line.strip()
+            for line in raw.splitlines()
+            if line.strip()
+        ]
+        key_terms = classroom.key_terms or []
+        utterance_count = len(bullets)
+
+    resolved_lang = (
+        target_lang
+        or (participant.target_language if participant else classroom.source_language)
+    ).lower().strip()
+
+    translated_bullets = list(bullets)
+    if resolved_lang and resolved_lang != classroom.source_language and bullets:
+        translator = await manager.get_translator()
+        glossary = DomainGlossaryMatcher.from_db(
+            db=db,
+            domain_id=classroom.domain_id,
+            source_lang=classroom.source_language,
+            target_lang=resolved_lang,
+        )
+        translated_bullets = []
+        for bullet in bullets:
+            res = await asyncio.to_thread(
+                translator.translate,
+                bullet,
+                classroom.source_language,
+                resolved_lang,
+                glossary,
+            )
+            translated_bullets.append(res.translated_text)
+
+    return ClassroomSummaryResponse(
+        classroom_id=classroom.id,
+        status=classroom.status,
+        bullets=translated_bullets,
+        original_bullets=bullets,
+        key_terms=key_terms,
+        utterance_count=utterance_count,
+    )
 
 
 @router.patch("/classrooms/{classroom_id}/language", response_model=ParticipantResponse)

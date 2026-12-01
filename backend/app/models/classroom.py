@@ -1,4 +1,4 @@
-import enum
+﻿import enum
 import uuid
 from datetime import datetime
 
@@ -6,6 +6,7 @@ from sqlalchemy import (
     DateTime,
     Enum as SQLEnum,
     ForeignKey,
+    JSON,
     String,
     Text,
     UniqueConstraint,
@@ -73,6 +74,8 @@ class Classroom(Base):
         nullable=False,
         default=RoomStatus.IDLE,
     )
+    summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+    key_terms: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),

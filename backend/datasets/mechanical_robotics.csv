@@ -1,0 +1,57 @@
+source_term,target_term,source_lang,target_lang,context_note
+thermodynamics,thermodynamics,en,hi,Preserve mechanical_robotics terminology
+entropy,entropy,en,hi,Preserve mechanical_robotics terminology
+enthalpy,enthalpy,en,hi,Preserve mechanical_robotics terminology
+Carnot cycle,Carnot cycle,en,hi,Preserve mechanical_robotics terminology
+Rankine cycle,Rankine cycle,en,hi,Preserve mechanical_robotics terminology
+Otto cycle,Otto cycle,en,hi,Preserve mechanical_robotics terminology
+Diesel cycle,Diesel cycle,en,hi,Preserve mechanical_robotics terminology
+heat exchanger,heat exchanger,en,hi,Preserve mechanical_robotics terminology
+convection,convection,en,hi,Preserve mechanical_robotics terminology
+conduction,conduction,en,hi,Preserve mechanical_robotics terminology
+radiation heat transfer,radiation heat transfer,en,hi,Preserve mechanical_robotics terminology
+fluid mechanics,fluid mechanics,en,hi,Preserve mechanical_robotics terminology
+Reynolds number,Reynolds number,en,hi,Preserve mechanical_robotics terminology
+Bernoulli principle,Bernoulli principle,en,hi,Preserve mechanical_robotics terminology
+Navier-Stokes equations,Navier-Stokes equations,en,hi,Preserve mechanical_robotics terminology
+laminar flow,laminar flow,en,hi,Preserve mechanical_robotics terminology
+turbulent flow,turbulent flow,en,hi,Preserve mechanical_robotics terminology
+boundary layer,boundary layer,en,hi,Preserve mechanical_robotics terminology
+computational fluid dynamics,computational fluid dynamics,en,hi,Preserve mechanical_robotics terminology
+CFD,CFD,en,hi,Preserve mechanical_robotics terminology
+finite element analysis,finite element analysis,en,hi,Preserve mechanical_robotics terminology
+FEA,FEA,en,hi,Preserve mechanical_robotics terminology
+CAD,CAD,en,hi,Preserve mechanical_robotics terminology
+CAM,CAM,en,hi,Preserve mechanical_robotics terminology
+CNC machining,CNC machining,en,hi,Preserve mechanical_robotics terminology
+additive manufacturing,additive manufacturing,en,hi,Preserve mechanical_robotics terminology
+3D printing,3D printing,en,hi,Preserve mechanical_robotics terminology
+kinematics,kinematics,en,hi,Preserve mechanical_robotics terminology
+inverse kinematics,inverse kinematics,en,hi,Preserve mechanical_robotics terminology
+forward kinematics,forward kinematics,en,hi,Preserve mechanical_robotics terminology
+dynamics,dynamics,en,hi,Preserve mechanical_robotics terminology
+torque,torque,en,hi,Preserve mechanical_robotics terminology
+moment of inertia,moment of inertia,en,hi,Preserve mechanical_robotics terminology
+stress-strain curve,stress-strain curve,en,hi,Preserve mechanical_robotics terminology
+Young modulus,Young modulus,en,hi,Preserve mechanical_robotics terminology
+tensile strength,tensile strength,en,hi,Preserve mechanical_robotics terminology
+fatigue failure,fatigue failure,en,hi,Preserve mechanical_robotics terminology
+fracture mechanics,fracture mechanics,en,hi,Preserve mechanical_robotics terminology
+tribology,tribology,en,hi,Preserve mechanical_robotics terminology
+gearbox,gearbox,en,hi,Preserve mechanical_robotics terminology
+camshaft,camshaft,en,hi,Preserve mechanical_robotics terminology
+crankshaft,crankshaft,en,hi,Preserve mechanical_robotics terminology
+pneumatics,pneumatics,en,hi,Preserve mechanical_robotics terminology
+hydraulics,hydraulics,en,hi,Preserve mechanical_robotics terminology
+actuator,actuator,en,hi,Preserve mechanical_robotics terminology
+end effector,end effector,en,hi,Preserve mechanical_robotics terminology
+degrees of freedom,degrees of freedom,en,hi,Preserve mechanical_robotics terminology
+DOF,DOF,en,hi,Preserve mechanical_robotics terminology
+SLAM,SLAM,en,hi,Preserve mechanical_robotics terminology
+LiDAR,LiDAR,en,hi,Preserve mechanical_robotics terminology
+odometry,odometry,en,hi,Preserve mechanical_robotics terminology
+Kalman filter,Kalman filter,en,hi,Preserve mechanical_robotics terminology
+path planning,path planning,en,hi,Preserve mechanical_robotics terminology
+autonomous vehicle,autonomous vehicle,en,hi,Preserve mechanical_robotics terminology
+mechatronics,mechatronics,en,hi,Preserve mechanical_robotics terminology
+digital twin,digital twin,en,hi,Preserve mechanical_robotics terminology

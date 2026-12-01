@@ -17,3 +17,19 @@ frontend/.env
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local ML models, virtual environments, dependencies, and secrets
+backend/models_ct2/
+models_ct2/
+*.bin
+*.onnx
+*.pt
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+frontend/node_modules/
+node_modules/
+frontend/dist/

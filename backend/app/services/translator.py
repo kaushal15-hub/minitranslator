@@ -1,14 +1,18 @@
 ﻿import os
+from pathlib import Path
 
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 from dataclasses import dataclass
 
+import ctranslate2
 import torch
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+from transformers import AutoTokenizer
 
 from app.services.glossary_matcher import DomainGlossaryMatcher
 from app.services.language_codes import to_nllb_code
+
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
 
 
 @dataclass(frozen=True)
@@ -21,17 +25,33 @@ class TranslationOutput:
 
 
 class DomainTranslatorService:
-    """NLLB-200 translation engine with domain glossary enforcement."""
+    """Fast CTranslate2 NLLB-200 engine (INT8 on CPU) with glossary masking."""
 
     def __init__(
         self,
         model_name: str = "facebook/nllb-200-distilled-600M",
+        ct2_dir: str | None = None,
         device: str | None = None,
     ) -> None:
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        compute_type = "float16" if self.device == "cuda" else "int8"
+
+        ct2_path = Path(ct2_dir) if ct2_dir else (BACKEND_ROOT / "models_ct2" / "nllb-200-600M")
+        if not ct2_path.exists():
+            ctranslate2.converters.TransformersConverter(model_name).convert(
+                str(ct2_path),
+                quantization=compute_type,
+                force=True,
+            )
+
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device)
-        self.model.eval()
+        self.translator = ctranslate2.Translator(
+            str(ct2_path),
+            device=self.device,
+            compute_type=compute_type,
+            inter_threads=2,
+            intra_threads=max(2, (os.cpu_count() or 4) // 2),
+        )
 
     def translate(
         self,
@@ -70,27 +90,25 @@ class DomainTranslatorService:
         tgt_nllb = to_nllb_code(tgt_iso)
 
         self.tokenizer.src_lang = src_nllb
-        inputs = self.tokenizer(
-            masked_text,
-            return_tensors="pt",
-            truncation=True,
-            max_length=256,
-        ).to(self.device)
+        source_ids = self.tokenizer.encode(masked_text, truncation=True, max_length=256)
+        source_tokens = self.tokenizer.convert_ids_to_tokens(source_ids)
 
-        forced_bos_id = self.tokenizer.convert_tokens_to_ids(tgt_nllb)
+        results = self.translator.translate_batch(
+            [source_tokens],
+            target_prefix=[[tgt_nllb]],
+            beam_size=1,
+            max_decoding_length=256,
+        )
 
-        with torch.no_grad():
-            generated_tokens = self.model.generate(
-                **inputs,
-                forced_bos_token_id=forced_bos_id,
-                max_new_tokens=256,
-                num_beams=1,
-            )
+        target_tokens = results[0].hypotheses[0]
+        if target_tokens and target_tokens[0] == tgt_nllb:
+            target_tokens = target_tokens[1:]
 
-        raw_translation = self.tokenizer.batch_decode(
-            generated_tokens,
+        target_ids = self.tokenizer.convert_tokens_to_ids(target_tokens)
+        raw_translation = self.tokenizer.decode(
+            target_ids,
             skip_special_tokens=True,
-        )[0].strip()
+        ).strip()
 
         final_translation = (
             DomainGlossaryMatcher.restore_terms(raw_translation, placeholders)

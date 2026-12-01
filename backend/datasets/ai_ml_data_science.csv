@@ -1,0 +1,115 @@
+source_term,target_term,source_lang,target_lang,context_note
+artificial intelligence,artificial intelligence,en,hi,Preserve ai_ml_data_science terminology
+machine learning,machine learning,en,hi,Preserve ai_ml_data_science terminology
+deep learning,deep learning,en,hi,Preserve ai_ml_data_science terminology
+neural network,neural network,en,hi,Preserve ai_ml_data_science terminology
+artificial neural network,artificial neural network,en,hi,Preserve ai_ml_data_science terminology
+convolutional neural network,convolutional neural network,en,hi,Preserve ai_ml_data_science terminology
+recurrent neural network,recurrent neural network,en,hi,Preserve ai_ml_data_science terminology
+transformer architecture,transformer architecture,en,hi,Preserve ai_ml_data_science terminology
+large language model,large language model,en,hi,Preserve ai_ml_data_science terminology
+LLM,LLM,en,hi,Preserve ai_ml_data_science terminology
+generative AI,generative AI,en,hi,Preserve ai_ml_data_science terminology
+foundation model,foundation model,en,hi,Preserve ai_ml_data_science terminology
+multimodal AI,multimodal AI,en,hi,Preserve ai_ml_data_science terminology
+explainable AI,explainable AI,en,hi,Preserve ai_ml_data_science terminology
+XAI,XAI,en,hi,Preserve ai_ml_data_science terminology
+gradient descent,gradient descent,en,hi,Preserve ai_ml_data_science terminology
+stochastic gradient descent,stochastic gradient descent,en,hi,Preserve ai_ml_data_science terminology
+backpropagation,backpropagation,en,hi,Preserve ai_ml_data_science terminology
+forward propagation,forward propagation,en,hi,Preserve ai_ml_data_science terminology
+overfitting,overfitting,en,hi,Preserve ai_ml_data_science terminology
+underfitting,underfitting,en,hi,Preserve ai_ml_data_science terminology
+hyperparameter,hyperparameter,en,hi,Preserve ai_ml_data_science terminology
+hyperparameter tuning,hyperparameter tuning,en,hi,Preserve ai_ml_data_science terminology
+learning rate,learning rate,en,hi,Preserve ai_ml_data_science terminology
+batch size,batch size,en,hi,Preserve ai_ml_data_science terminology
+loss function,loss function,en,hi,Preserve ai_ml_data_science terminology
+cost function,cost function,en,hi,Preserve ai_ml_data_science terminology
+activation function,activation function,en,hi,Preserve ai_ml_data_science terminology
+ReLU,ReLU,en,hi,Preserve ai_ml_data_science terminology
+Leaky ReLU,Leaky ReLU,en,hi,Preserve ai_ml_data_science terminology
+sigmoid,sigmoid,en,hi,Preserve ai_ml_data_science terminology
+tanh,tanh,en,hi,Preserve ai_ml_data_science terminology
+softmax,softmax,en,hi,Preserve ai_ml_data_science terminology
+attention mechanism,attention mechanism,en,hi,Preserve ai_ml_data_science terminology
+self-attention,self-attention,en,hi,Preserve ai_ml_data_science terminology
+multi-head attention,multi-head attention,en,hi,Preserve ai_ml_data_science terminology
+positional encoding,positional encoding,en,hi,Preserve ai_ml_data_science terminology
+embedding,embedding,en,hi,Preserve ai_ml_data_science terminology
+vector embedding,vector embedding,en,hi,Preserve ai_ml_data_science terminology
+tokenization,tokenization,en,hi,Preserve ai_ml_data_science terminology
+subword tokenization,subword tokenization,en,hi,Preserve ai_ml_data_science terminology
+fine-tuning,fine-tuning,en,hi,Preserve ai_ml_data_science terminology
+LoRA,LoRA,en,hi,Preserve ai_ml_data_science terminology
+QLoRA,QLoRA,en,hi,Preserve ai_ml_data_science terminology
+quantization,quantization,en,hi,Preserve ai_ml_data_science terminology
+model pruning,model pruning,en,hi,Preserve ai_ml_data_science terminology
+knowledge distillation,knowledge distillation,en,hi,Preserve ai_ml_data_science terminology
+RAG,RAG,en,hi,Preserve ai_ml_data_science terminology
+retrieval-augmented generation,retrieval-augmented generation,en,hi,Preserve ai_ml_data_science terminology
+vector database,vector database,en,hi,Preserve ai_ml_data_science terminology
+semantic search,semantic search,en,hi,Preserve ai_ml_data_science terminology
+cosine similarity,cosine similarity,en,hi,Preserve ai_ml_data_science terminology
+inference,inference,en,hi,Preserve ai_ml_data_science terminology
+zero-shot learning,zero-shot learning,en,hi,Preserve ai_ml_data_science terminology
+few-shot learning,few-shot learning,en,hi,Preserve ai_ml_data_science terminology
+prompt engineering,prompt engineering,en,hi,Preserve ai_ml_data_science terminology
+chain-of-thought,chain-of-thought,en,hi,Preserve ai_ml_data_science terminology
+hallucination,hallucination,en,hi,Preserve ai_ml_data_science terminology
+training data,training data,en,hi,Preserve ai_ml_data_science terminology
+validation set,validation set,en,hi,Preserve ai_ml_data_science terminology
+test set,test set,en,hi,Preserve ai_ml_data_science terminology
+cross-validation,cross-validation,en,hi,Preserve ai_ml_data_science terminology
+k-fold cross-validation,k-fold cross-validation,en,hi,Preserve ai_ml_data_science terminology
+confusion matrix,confusion matrix,en,hi,Preserve ai_ml_data_science terminology
+F1 score,F1 score,en,hi,Preserve ai_ml_data_science terminology
+ROC curve,ROC curve,en,hi,Preserve ai_ml_data_science terminology
+AUC,AUC,en,hi,Preserve ai_ml_data_science terminology
+precision-recall,precision-recall,en,hi,Preserve ai_ml_data_science terminology
+random forest,random forest,en,hi,Preserve ai_ml_data_science terminology
+decision tree,decision tree,en,hi,Preserve ai_ml_data_science terminology
+gradient boosting,gradient boosting,en,hi,Preserve ai_ml_data_science terminology
+XGBoost,XGBoost,en,hi,Preserve ai_ml_data_science terminology
+LightGBM,LightGBM,en,hi,Preserve ai_ml_data_science terminology
+support vector machine,support vector machine,en,hi,Preserve ai_ml_data_science terminology
+SVM,SVM,en,hi,Preserve ai_ml_data_science terminology
+logistic regression,logistic regression,en,hi,Preserve ai_ml_data_science terminology
+linear regression,linear regression,en,hi,Preserve ai_ml_data_science terminology
+naive Bayes,naive Bayes,en,hi,Preserve ai_ml_data_science terminology
+k-means clustering,k-means clustering,en,hi,Preserve ai_ml_data_science terminology
+DBSCAN,DBSCAN,en,hi,Preserve ai_ml_data_science terminology
+hierarchical clustering,hierarchical clustering,en,hi,Preserve ai_ml_data_science terminology
+principal component analysis,principal component analysis,en,hi,Preserve ai_ml_data_science terminology
+PCA,PCA,en,hi,Preserve ai_ml_data_science terminology
+dimensionality reduction,dimensionality reduction,en,hi,Preserve ai_ml_data_science terminology
+feature engineering,feature engineering,en,hi,Preserve ai_ml_data_science terminology
+feature extraction,feature extraction,en,hi,Preserve ai_ml_data_science terminology
+reinforcement learning,reinforcement learning,en,hi,Preserve ai_ml_data_science terminology
+Q-learning,Q-learning,en,hi,Preserve ai_ml_data_science terminology
+Markov decision process,Markov decision process,en,hi,Preserve ai_ml_data_science terminology
+policy gradient,policy gradient,en,hi,Preserve ai_ml_data_science terminology
+computer vision,computer vision,en,hi,Preserve ai_ml_data_science terminology
+object detection,object detection,en,hi,Preserve ai_ml_data_science terminology
+image segmentation,image segmentation,en,hi,Preserve ai_ml_data_science terminology
+YOLO,YOLO,en,hi,Preserve ai_ml_data_science terminology
+optical character recognition,optical character recognition,en,hi,Preserve ai_ml_data_science terminology
+OCR,OCR,en,hi,Preserve ai_ml_data_science terminology
+natural language processing,natural language processing,en,hi,Preserve ai_ml_data_science terminology
+NLP,NLP,en,hi,Preserve ai_ml_data_science terminology
+named entity recognition,named entity recognition,en,hi,Preserve ai_ml_data_science terminology
+sentiment analysis,sentiment analysis,en,hi,Preserve ai_ml_data_science terminology
+speech recognition,speech recognition,en,hi,Preserve ai_ml_data_science terminology
+ASR,ASR,en,hi,Preserve ai_ml_data_science terminology
+text-to-speech,text-to-speech,en,hi,Preserve ai_ml_data_science terminology
+TTS,TTS,en,hi,Preserve ai_ml_data_science terminology
+MLOps,MLOps,en,hi,Preserve ai_ml_data_science terminology
+model drift,model drift,en,hi,Preserve ai_ml_data_science terminology
+data drift,data drift,en,hi,Preserve ai_ml_data_science terminology
+PyTorch,PyTorch,en,hi,Preserve ai_ml_data_science terminology
+TensorFlow,TensorFlow,en,hi,Preserve ai_ml_data_science terminology
+Scikit-learn,Scikit-learn,en,hi,Preserve ai_ml_data_science terminology
+Hugging Face,Hugging Face,en,hi,Preserve ai_ml_data_science terminology
+ONNX,ONNX,en,hi,Preserve ai_ml_data_science terminology
+CUDA,CUDA,en,hi,Preserve ai_ml_data_science terminology
+tensor,tensor,en,hi,Preserve ai_ml_data_science terminology

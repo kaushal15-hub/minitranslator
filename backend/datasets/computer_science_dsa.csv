@@ -1,0 +1,83 @@
+source_term,target_term,source_lang,target_lang,context_note
+algorithm,algorithm,en,hi,Preserve computer_science_dsa terminology
+data structure,data structure,en,hi,Preserve computer_science_dsa terminology
+time complexity,time complexity,en,hi,Preserve computer_science_dsa terminology
+space complexity,space complexity,en,hi,Preserve computer_science_dsa terminology
+Big O notation,Big O notation,en,hi,Preserve computer_science_dsa terminology
+asymptotic complexity,asymptotic complexity,en,hi,Preserve computer_science_dsa terminology
+hash map,hash map,en,hi,Preserve computer_science_dsa terminology
+hash table,hash table,en,hi,Preserve computer_science_dsa terminology
+hash collision,hash collision,en,hi,Preserve computer_science_dsa terminology
+linked list,linked list,en,hi,Preserve computer_science_dsa terminology
+doubly linked list,doubly linked list,en,hi,Preserve computer_science_dsa terminology
+binary tree,binary tree,en,hi,Preserve computer_science_dsa terminology
+binary search tree,binary search tree,en,hi,Preserve computer_science_dsa terminology
+AVL tree,AVL tree,en,hi,Preserve computer_science_dsa terminology
+red-black tree,red-black tree,en,hi,Preserve computer_science_dsa terminology
+B-tree,B-tree,en,hi,Preserve computer_science_dsa terminology
+trie,trie,en,hi,Preserve computer_science_dsa terminology
+min-heap,min-heap,en,hi,Preserve computer_science_dsa terminology
+max-heap,max-heap,en,hi,Preserve computer_science_dsa terminology
+priority queue,priority queue,en,hi,Preserve computer_science_dsa terminology
+adjacency matrix,adjacency matrix,en,hi,Preserve computer_science_dsa terminology
+adjacency list,adjacency list,en,hi,Preserve computer_science_dsa terminology
+directed acyclic graph,directed acyclic graph,en,hi,Preserve computer_science_dsa terminology
+DAG,DAG,en,hi,Preserve computer_science_dsa terminology
+depth-first search,depth-first search,en,hi,Preserve computer_science_dsa terminology
+DFS,DFS,en,hi,Preserve computer_science_dsa terminology
+breadth-first search,breadth-first search,en,hi,Preserve computer_science_dsa terminology
+BFS,BFS,en,hi,Preserve computer_science_dsa terminology
+Dijkstra algorithm,Dijkstra algorithm,en,hi,Preserve computer_science_dsa terminology
+Bellman-Ford,Bellman-Ford,en,hi,Preserve computer_science_dsa terminology
+dynamic programming,dynamic programming,en,hi,Preserve computer_science_dsa terminology
+memoization,memoization,en,hi,Preserve computer_science_dsa terminology
+tabulation,tabulation,en,hi,Preserve computer_science_dsa terminology
+recursion,recursion,en,hi,Preserve computer_science_dsa terminology
+backtracking,backtracking,en,hi,Preserve computer_science_dsa terminology
+greedy algorithm,greedy algorithm,en,hi,Preserve computer_science_dsa terminology
+divide and conquer,divide and conquer,en,hi,Preserve computer_science_dsa terminology
+sliding window,sliding window,en,hi,Preserve computer_science_dsa terminology
+two pointers,two pointers,en,hi,Preserve computer_science_dsa terminology
+binary search,binary search,en,hi,Preserve computer_science_dsa terminology
+merge sort,merge sort,en,hi,Preserve computer_science_dsa terminology
+quick sort,quick sort,en,hi,Preserve computer_science_dsa terminology
+heap sort,heap sort,en,hi,Preserve computer_science_dsa terminology
+topological sort,topological sort,en,hi,Preserve computer_science_dsa terminology
+bit manipulation,bit manipulation,en,hi,Preserve computer_science_dsa terminology
+operating system,operating system,en,hi,Preserve computer_science_dsa terminology
+kernel,kernel,en,hi,Preserve computer_science_dsa terminology
+system call,system call,en,hi,Preserve computer_science_dsa terminology
+context switching,context switching,en,hi,Preserve computer_science_dsa terminology
+process scheduling,process scheduling,en,hi,Preserve computer_science_dsa terminology
+round robin,round robin,en,hi,Preserve computer_science_dsa terminology
+multithreading,multithreading,en,hi,Preserve computer_science_dsa terminology
+concurrency,concurrency,en,hi,Preserve computer_science_dsa terminology
+parallelism,parallelism,en,hi,Preserve computer_science_dsa terminology
+mutex,mutex,en,hi,Preserve computer_science_dsa terminology
+semaphore,semaphore,en,hi,Preserve computer_science_dsa terminology
+deadlock,deadlock,en,hi,Preserve computer_science_dsa terminology
+race condition,race condition,en,hi,Preserve computer_science_dsa terminology
+virtual memory,virtual memory,en,hi,Preserve computer_science_dsa terminology
+paging,paging,en,hi,Preserve computer_science_dsa terminology
+segmentation,segmentation,en,hi,Preserve computer_science_dsa terminology
+cache hit,cache hit,en,hi,Preserve computer_science_dsa terminology
+cache miss,cache miss,en,hi,Preserve computer_science_dsa terminology
+compiler,compiler,en,hi,Preserve computer_science_dsa terminology
+interpreter,interpreter,en,hi,Preserve computer_science_dsa terminology
+lexical analysis,lexical analysis,en,hi,Preserve computer_science_dsa terminology
+syntax tree,syntax tree,en,hi,Preserve computer_science_dsa terminology
+abstract syntax tree,abstract syntax tree,en,hi,Preserve computer_science_dsa terminology
+garbage collection,garbage collection,en,hi,Preserve computer_science_dsa terminology
+memory leak,memory leak,en,hi,Preserve computer_science_dsa terminology
+pointer,pointer,en,hi,Preserve computer_science_dsa terminology
+object-oriented programming,object-oriented programming,en,hi,Preserve computer_science_dsa terminology
+OOP,OOP,en,hi,Preserve computer_science_dsa terminology
+encapsulation,encapsulation,en,hi,Preserve computer_science_dsa terminology
+polymorphism,polymorphism,en,hi,Preserve computer_science_dsa terminology
+inheritance,inheritance,en,hi,Preserve computer_science_dsa terminology
+abstraction,abstraction,en,hi,Preserve computer_science_dsa terminology
+design pattern,design pattern,en,hi,Preserve computer_science_dsa terminology
+singleton pattern,singleton pattern,en,hi,Preserve computer_science_dsa terminology
+factory pattern,factory pattern,en,hi,Preserve computer_science_dsa terminology
+observer pattern,observer pattern,en,hi,Preserve computer_science_dsa terminology
+SOLID principles,SOLID principles,en,hi,Preserve computer_science_dsa terminology

@@ -1,0 +1,52 @@
+source_term,target_term,source_lang,target_lang,context_note
+clinical trial,clinical trial,en,hi,Preserve healthcare_biotech terminology
+pathophysiology,pathophysiology,en,hi,Preserve healthcare_biotech terminology
+pharmacology,pharmacology,en,hi,Preserve healthcare_biotech terminology
+pharmacokinetics,pharmacokinetics,en,hi,Preserve healthcare_biotech terminology
+pharmacodynamics,pharmacodynamics,en,hi,Preserve healthcare_biotech terminology
+bioavailability,bioavailability,en,hi,Preserve healthcare_biotech terminology
+contraindication,contraindication,en,hi,Preserve healthcare_biotech terminology
+comorbidity,comorbidity,en,hi,Preserve healthcare_biotech terminology
+differential diagnosis,differential diagnosis,en,hi,Preserve healthcare_biotech terminology
+prognosis,prognosis,en,hi,Preserve healthcare_biotech terminology
+biomarker,biomarker,en,hi,Preserve healthcare_biotech terminology
+epidemiology,epidemiology,en,hi,Preserve healthcare_biotech terminology
+etiology,etiology,en,hi,Preserve healthcare_biotech terminology
+oncology,oncology,en,hi,Preserve healthcare_biotech terminology
+cardiology,cardiology,en,hi,Preserve healthcare_biotech terminology
+neurology,neurology,en,hi,Preserve healthcare_biotech terminology
+immunology,immunology,en,hi,Preserve healthcare_biotech terminology
+endocrinology,endocrinology,en,hi,Preserve healthcare_biotech terminology
+electrocardiogram,electrocardiogram,en,hi,Preserve healthcare_biotech terminology
+ECG,ECG,en,hi,Preserve healthcare_biotech terminology
+EEG,EEG,en,hi,Preserve healthcare_biotech terminology
+MRI,MRI,en,hi,Preserve healthcare_biotech terminology
+CT scan,CT scan,en,hi,Preserve healthcare_biotech terminology
+ultrasound,ultrasound,en,hi,Preserve healthcare_biotech terminology
+biopsy,biopsy,en,hi,Preserve healthcare_biotech terminology
+histopathology,histopathology,en,hi,Preserve healthcare_biotech terminology
+hematology,hematology,en,hi,Preserve healthcare_biotech terminology
+genomics,genomics,en,hi,Preserve healthcare_biotech terminology
+proteomics,proteomics,en,hi,Preserve healthcare_biotech terminology
+CRISPR,CRISPR,en,hi,Preserve healthcare_biotech terminology
+gene editing,gene editing,en,hi,Preserve healthcare_biotech terminology
+PCR,PCR,en,hi,Preserve healthcare_biotech terminology
+polymerase chain reaction,polymerase chain reaction,en,hi,Preserve healthcare_biotech terminology
+ELISA,ELISA,en,hi,Preserve healthcare_biotech terminology
+monoclonal antibody,monoclonal antibody,en,hi,Preserve healthcare_biotech terminology
+antigen,antigen,en,hi,Preserve healthcare_biotech terminology
+pathogen,pathogen,en,hi,Preserve healthcare_biotech terminology
+antibiotic resistance,antibiotic resistance,en,hi,Preserve healthcare_biotech terminology
+sepsis,sepsis,en,hi,Preserve healthcare_biotech terminology
+hypertension,hypertension,en,hi,Preserve healthcare_biotech terminology
+myocardial infarction,myocardial infarction,en,hi,Preserve healthcare_biotech terminology
+arrhythmia,arrhythmia,en,hi,Preserve healthcare_biotech terminology
+ischemia,ischemia,en,hi,Preserve healthcare_biotech terminology
+anesthesia,anesthesia,en,hi,Preserve healthcare_biotech terminology
+ventilator,ventilator,en,hi,Preserve healthcare_biotech terminology
+telemedicine,telemedicine,en,hi,Preserve healthcare_biotech terminology
+electronic health record,electronic health record,en,hi,Preserve healthcare_biotech terminology
+EHR,EHR,en,hi,Preserve healthcare_biotech terminology
+HIPAA,HIPAA,en,hi,Preserve healthcare_biotech terminology
+DICOM,DICOM,en,hi,Preserve healthcare_biotech terminology
+bioinformatics,bioinformatics,en,hi,Preserve healthcare_biotech terminology

@@ -1,4 +1,4 @@
-from datetime import datetime
+﻿from datetime import datetime
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -48,6 +48,17 @@ class ClassroomResponse(BaseModel):
     domain_id: UUID
     source_language: str
     status: RoomStatus
+    summary: str | None = None
+    key_terms: list[str] | None = None
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class ClassroomSummaryResponse(BaseModel):
+    classroom_id: UUID
+    status: RoomStatus
+    bullets: list[str]
+    original_bullets: list[str]
+    key_terms: list[str]
+    utterance_count: int

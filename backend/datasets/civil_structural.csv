@@ -1,0 +1,48 @@
+source_term,target_term,source_lang,target_lang,context_note
+structural engineering,structural engineering,en,hi,Preserve civil_structural terminology
+reinforced cement concrete,reinforced cement concrete,en,hi,Preserve civil_structural terminology
+RCC,RCC,en,hi,Preserve civil_structural terminology
+prestressed concrete,prestressed concrete,en,hi,Preserve civil_structural terminology
+structural steel,structural steel,en,hi,Preserve civil_structural terminology
+bending moment,bending moment,en,hi,Preserve civil_structural terminology
+shear force,shear force,en,hi,Preserve civil_structural terminology
+torsion,torsion,en,hi,Preserve civil_structural terminology
+deflection,deflection,en,hi,Preserve civil_structural terminology
+buckling,buckling,en,hi,Preserve civil_structural terminology
+load-bearing,load-bearing,en,hi,Preserve civil_structural terminology
+dead load,dead load,en,hi,Preserve civil_structural terminology
+live load,live load,en,hi,Preserve civil_structural terminology
+seismic load,seismic load,en,hi,Preserve civil_structural terminology
+wind load,wind load,en,hi,Preserve civil_structural terminology
+foundation engineering,foundation engineering,en,hi,Preserve civil_structural terminology
+pile foundation,pile foundation,en,hi,Preserve civil_structural terminology
+raft foundation,raft foundation,en,hi,Preserve civil_structural terminology
+soil mechanics,soil mechanics,en,hi,Preserve civil_structural terminology
+geotechnical engineering,geotechnical engineering,en,hi,Preserve civil_structural terminology
+bearing capacity,bearing capacity,en,hi,Preserve civil_structural terminology
+consolidation,consolidation,en,hi,Preserve civil_structural terminology
+permeability,permeability,en,hi,Preserve civil_structural terminology
+hydraulics,hydraulics,en,hi,Preserve civil_structural terminology
+hydrology,hydrology,en,hi,Preserve civil_structural terminology
+watershed,watershed,en,hi,Preserve civil_structural terminology
+stormwater drainage,stormwater drainage,en,hi,Preserve civil_structural terminology
+wastewater treatment,wastewater treatment,en,hi,Preserve civil_structural terminology
+environmental engineering,environmental engineering,en,hi,Preserve civil_structural terminology
+surveying,surveying,en,hi,Preserve civil_structural terminology
+total station,total station,en,hi,Preserve civil_structural terminology
+GIS,GIS,en,hi,Preserve civil_structural terminology
+remote sensing,remote sensing,en,hi,Preserve civil_structural terminology
+building information modeling,building information modeling,en,hi,Preserve civil_structural terminology
+BIM,BIM,en,hi,Preserve civil_structural terminology
+AutoCAD,AutoCAD,en,hi,Preserve civil_structural terminology
+STAAD Pro,STAAD Pro,en,hi,Preserve civil_structural terminology
+ETABS,ETABS,en,hi,Preserve civil_structural terminology
+transportation engineering,transportation engineering,en,hi,Preserve civil_structural terminology
+pavement design,pavement design,en,hi,Preserve civil_structural terminology
+bitumen,bitumen,en,hi,Preserve civil_structural terminology
+concrete mix design,concrete mix design,en,hi,Preserve civil_structural terminology
+curing,curing,en,hi,Preserve civil_structural terminology
+formwork,formwork,en,hi,Preserve civil_structural terminology
+retaining wall,retaining wall,en,hi,Preserve civil_structural terminology
+cantilever beam,cantilever beam,en,hi,Preserve civil_structural terminology
+truss,truss,en,hi,Preserve civil_structural terminology

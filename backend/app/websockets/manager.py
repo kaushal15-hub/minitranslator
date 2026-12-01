@@ -1,5 +1,5 @@
-import asyncio
-from collections import defaultdict
+﻿import asyncio
+from collections import defaultdict, deque
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from uuid import UUID
@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.services.asr import ASRService
 from app.services.glossary_matcher import DomainGlossaryMatcher
+from app.services.summarizer import session_summarizer
 from app.services.translator import DomainTranslatorService
 
 
@@ -18,10 +19,9 @@ class RoomState:
     domain_id: UUID
     source_language: str
     teacher_ws: WebSocket | None = None
-    # target_language -> set of student WebSockets
     students_by_lang: dict[str, set[WebSocket]] = field(default_factory=lambda: defaultdict(set))
-    # (source_lang, target_lang) -> DomainGlossaryMatcher
     glossary_cache: dict[tuple[str, str], DomainGlossaryMatcher] = field(default_factory=dict)
+    context_history: deque[str] = field(default_factory=lambda: deque(maxlen=3))
 
 
 class ClassroomConnectionManager:
@@ -35,7 +35,7 @@ class ClassroomConnectionManager:
         if self._asr is None:
             async with self._ml_lock:
                 if self._asr is None:
-                    self._asr = await asyncio.to_thread(ASRService, "small")
+                    self._asr = await asyncio.to_thread(ASRService)
         return self._asr
 
     async def get_translator(self) -> DomainTranslatorService:
@@ -59,6 +59,12 @@ class ClassroomConnectionManager:
             )
         return self._rooms[classroom_id]
 
+    def get_context_prompt(self, classroom_id: UUID) -> str:
+        room = self._rooms.get(classroom_id)
+        if not room or not room.context_history:
+            return ""
+        return " ".join(room.context_history)
+
     async def connect_teacher(
         self,
         websocket: WebSocket,
@@ -71,6 +77,7 @@ class ClassroomConnectionManager:
         if room.teacher_ws is not None:
             await room.teacher_ws.close(code=4009, reason="Replaced by new host connection.")
         room.teacher_ws = websocket
+        asyncio.create_task(self.get_translator())
         return room
 
     async def connect_student(
@@ -123,6 +130,27 @@ class ClassroomConnectionManager:
             )
         return room.glossary_cache[key]
 
+    async def broadcast_room_event(self, classroom_id: UUID, payload: dict) -> None:
+        room = self._rooms.get(classroom_id)
+        if not room:
+            return
+
+        if room.teacher_ws is not None:
+            try:
+                await room.teacher_ws.send_json(payload)
+            except Exception:
+                pass
+
+        for target_lang, sockets in list(room.students_by_lang.items()):
+            dead_sockets: list[WebSocket] = []
+            for ws in list(sockets):
+                try:
+                    await ws.send_json(payload)
+                except Exception:
+                    dead_sockets.append(ws)
+            for ws in dead_sockets:
+                self.disconnect_student(classroom_id, target_lang, ws)
+
     async def process_and_broadcast_text(
         self,
         classroom_id: UUID,
@@ -130,18 +158,20 @@ class ClassroomConnectionManager:
         db: Session,
     ) -> None:
         room = self._rooms.get(classroom_id)
-        if not room or not original_text.strip():
+        clean = original_text.strip()
+        if not room or not clean:
             return
 
+        room.context_history.append(clean)
         timestamp = datetime.now(timezone.utc).isoformat()
+        collected_terms: list[dict[str, str]] = []
 
-        # Echo original transcript back to teacher
         if room.teacher_ws is not None:
             try:
                 await room.teacher_ws.send_json(
                     {
                         "type": "transcript",
-                        "original_text": original_text,
+                        "original_text": clean,
                         "source_lang": room.source_language,
                         "timestamp": timestamp,
                     }
@@ -151,11 +181,15 @@ class ClassroomConnectionManager:
 
         active_languages = list(room.students_by_lang.keys())
         if not active_languages:
+            session_summarizer.add_utterance(
+                classroom_id=str(classroom_id),
+                text=clean,
+                matched_terms=None,
+            )
             return
 
         translator = await self.get_translator()
 
-        # Translate ONCE per unique target language in the room
         for target_lang in active_languages:
             sockets = list(room.students_by_lang.get(target_lang, set()))
             if not sockets:
@@ -164,11 +198,14 @@ class ClassroomConnectionManager:
             glossary = self._get_glossary(room, db, target_lang)
             result = await asyncio.to_thread(
                 translator.translate,
-                original_text,
+                clean,
                 room.source_language,
                 target_lang,
                 glossary,
             )
+
+            if result.matched_terms:
+                collected_terms.extend(result.matched_terms)
 
             payload = {
                 "type": "subtitle",
@@ -190,5 +227,12 @@ class ClassroomConnectionManager:
             for ws in dead_sockets:
                 self.disconnect_student(classroom_id, target_lang, ws)
 
+        session_summarizer.add_utterance(
+            classroom_id=str(classroom_id),
+            text=clean,
+            matched_terms=collected_terms,
+        )
+
 
 manager = ClassroomConnectionManager()
+

@@ -28,7 +28,18 @@ export interface Classroom {
   domain_id: string;
   source_language: string;
   status: "idle" | "live" | "ended";
+  summary?: string | null;
+  key_terms?: string[] | null;
   created_at: string;
+}
+
+export interface ClassroomSummary {
+  classroom_id: string;
+  status: "idle" | "live" | "ended";
+  bullets: string[];
+  original_bullets: string[];
+  key_terms: string[];
+  utterance_count: number;
 }
 
 export function getToken(): string | null {
@@ -79,4 +90,12 @@ export async function apiFetch<T>(
     return undefined as T;
   }
   return res.json() as Promise<T>;
+}
+
+export async function getClassroomSummary(
+  classroomId: string,
+  targetLang?: string
+): Promise<ClassroomSummary> {
+  const query = targetLang ? `?target_lang=${encodeURIComponent(targetLang)}` : "";
+  return apiFetch<ClassroomSummary>(`/classrooms/${classroomId}/summary${query}`);
 }

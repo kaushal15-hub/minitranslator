@@ -1,0 +1,104 @@
+source_term,target_term,source_lang,target_lang,context_note
+system design,system design,en,hi,Preserve system_design_cloud_devops terminology
+distributed systems,distributed systems,en,hi,Preserve system_design_cloud_devops terminology
+microservices,microservices,en,hi,Preserve system_design_cloud_devops terminology
+monolithic architecture,monolithic architecture,en,hi,Preserve system_design_cloud_devops terminology
+event-driven architecture,event-driven architecture,en,hi,Preserve system_design_cloud_devops terminology
+serverless,serverless,en,hi,Preserve system_design_cloud_devops terminology
+load balancer,load balancer,en,hi,Preserve system_design_cloud_devops terminology
+load balancing,load balancing,en,hi,Preserve system_design_cloud_devops terminology
+API gateway,API gateway,en,hi,Preserve system_design_cloud_devops terminology
+reverse proxy,reverse proxy,en,hi,Preserve system_design_cloud_devops terminology
+forward proxy,forward proxy,en,hi,Preserve system_design_cloud_devops terminology
+caching,caching,en,hi,Preserve system_design_cloud_devops terminology
+cache invalidation,cache invalidation,en,hi,Preserve system_design_cloud_devops terminology
+write-through cache,write-through cache,en,hi,Preserve system_design_cloud_devops terminology
+write-back cache,write-back cache,en,hi,Preserve system_design_cloud_devops terminology
+CDN,CDN,en,hi,Preserve system_design_cloud_devops terminology
+content delivery network,content delivery network,en,hi,Preserve system_design_cloud_devops terminology
+rate limiting,rate limiting,en,hi,Preserve system_design_cloud_devops terminology
+throttling,throttling,en,hi,Preserve system_design_cloud_devops terminology
+sharding,sharding,en,hi,Preserve system_design_cloud_devops terminology
+database partitioning,database partitioning,en,hi,Preserve system_design_cloud_devops terminology
+replication,replication,en,hi,Preserve system_design_cloud_devops terminology
+master-slave replication,master-slave replication,en,hi,Preserve system_design_cloud_devops terminology
+multi-master replication,multi-master replication,en,hi,Preserve system_design_cloud_devops terminology
+horizontal scaling,horizontal scaling,en,hi,Preserve system_design_cloud_devops terminology
+vertical scaling,vertical scaling,en,hi,Preserve system_design_cloud_devops terminology
+auto scaling,auto scaling,en,hi,Preserve system_design_cloud_devops terminology
+high availability,high availability,en,hi,Preserve system_design_cloud_devops terminology
+fault tolerance,fault tolerance,en,hi,Preserve system_design_cloud_devops terminology
+disaster recovery,disaster recovery,en,hi,Preserve system_design_cloud_devops terminology
+latency,latency,en,hi,Preserve system_design_cloud_devops terminology
+throughput,throughput,en,hi,Preserve system_design_cloud_devops terminology
+CAP theorem,CAP theorem,en,hi,Preserve system_design_cloud_devops terminology
+eventual consistency,eventual consistency,en,hi,Preserve system_design_cloud_devops terminology
+strong consistency,strong consistency,en,hi,Preserve system_design_cloud_devops terminology
+message queue,message queue,en,hi,Preserve system_design_cloud_devops terminology
+pub-sub,pub-sub,en,hi,Preserve system_design_cloud_devops terminology
+Apache Kafka,Apache Kafka,en,hi,Preserve system_design_cloud_devops terminology
+RabbitMQ,RabbitMQ,en,hi,Preserve system_design_cloud_devops terminology
+Redis,Redis,en,hi,Preserve system_design_cloud_devops terminology
+consensus algorithm,consensus algorithm,en,hi,Preserve system_design_cloud_devops terminology
+Raft,Raft,en,hi,Preserve system_design_cloud_devops terminology
+Paxos,Paxos,en,hi,Preserve system_design_cloud_devops terminology
+circuit breaker,circuit breaker,en,hi,Preserve system_design_cloud_devops terminology
+idempotency,idempotency,en,hi,Preserve system_design_cloud_devops terminology
+webhook,webhook,en,hi,Preserve system_design_cloud_devops terminology
+long polling,long polling,en,hi,Preserve system_design_cloud_devops terminology
+WebSocket,WebSocket,en,hi,Preserve system_design_cloud_devops terminology
+gRPC,gRPC,en,hi,Preserve system_design_cloud_devops terminology
+REST API,REST API,en,hi,Preserve system_design_cloud_devops terminology
+GraphQL,GraphQL,en,hi,Preserve system_design_cloud_devops terminology
+backend,backend,en,hi,Preserve system_design_cloud_devops terminology
+frontend,frontend,en,hi,Preserve system_design_cloud_devops terminology
+full-stack,full-stack,en,hi,Preserve system_design_cloud_devops terminology
+endpoint,endpoint,en,hi,Preserve system_design_cloud_devops terminology
+middleware,middleware,en,hi,Preserve system_design_cloud_devops terminology
+CORS,CORS,en,hi,Preserve system_design_cloud_devops terminology
+JSON,JSON,en,hi,Preserve system_design_cloud_devops terminology
+YAML,YAML,en,hi,Preserve system_design_cloud_devops terminology
+Protobuf,Protobuf,en,hi,Preserve system_design_cloud_devops terminology
+relational database,relational database,en,hi,Preserve system_design_cloud_devops terminology
+RDBMS,RDBMS,en,hi,Preserve system_design_cloud_devops terminology
+NoSQL,NoSQL,en,hi,Preserve system_design_cloud_devops terminology
+PostgreSQL,PostgreSQL,en,hi,Preserve system_design_cloud_devops terminology
+MongoDB,MongoDB,en,hi,Preserve system_design_cloud_devops terminology
+MySQL,MySQL,en,hi,Preserve system_design_cloud_devops terminology
+ACID properties,ACID properties,en,hi,Preserve system_design_cloud_devops terminology
+database transaction,database transaction,en,hi,Preserve system_design_cloud_devops terminology
+indexing,indexing,en,hi,Preserve system_design_cloud_devops terminology
+B-tree index,B-tree index,en,hi,Preserve system_design_cloud_devops terminology
+primary key,primary key,en,hi,Preserve system_design_cloud_devops terminology
+foreign key,foreign key,en,hi,Preserve system_design_cloud_devops terminology
+normalization,normalization,en,hi,Preserve system_design_cloud_devops terminology
+denormalization,denormalization,en,hi,Preserve system_design_cloud_devops terminology
+schema migration,schema migration,en,hi,Preserve system_design_cloud_devops terminology
+ORM,ORM,en,hi,Preserve system_design_cloud_devops terminology
+SQLAlchemy,SQLAlchemy,en,hi,Preserve system_design_cloud_devops terminology
+FastAPI,FastAPI,en,hi,Preserve system_design_cloud_devops terminology
+React,React,en,hi,Preserve system_design_cloud_devops terminology
+TypeScript,TypeScript,en,hi,Preserve system_design_cloud_devops terminology
+JavaScript,JavaScript,en,hi,Preserve system_design_cloud_devops terminology
+Node.js,Node.js,en,hi,Preserve system_design_cloud_devops terminology
+Docker,Docker,en,hi,Preserve system_design_cloud_devops terminology
+Dockerfile,Dockerfile,en,hi,Preserve system_design_cloud_devops terminology
+containerization,containerization,en,hi,Preserve system_design_cloud_devops terminology
+Kubernetes,Kubernetes,en,hi,Preserve system_design_cloud_devops terminology
+pod,pod,en,hi,Preserve system_design_cloud_devops terminology
+Helm,Helm,en,hi,Preserve system_design_cloud_devops terminology
+CI/CD,CI/CD,en,hi,Preserve system_design_cloud_devops terminology
+continuous integration,continuous integration,en,hi,Preserve system_design_cloud_devops terminology
+continuous deployment,continuous deployment,en,hi,Preserve system_design_cloud_devops terminology
+Terraform,Terraform,en,hi,Preserve system_design_cloud_devops terminology
+infrastructure as code,infrastructure as code,en,hi,Preserve system_design_cloud_devops terminology
+cloud computing,cloud computing,en,hi,Preserve system_design_cloud_devops terminology
+AWS,AWS,en,hi,Preserve system_design_cloud_devops terminology
+Azure,Azure,en,hi,Preserve system_design_cloud_devops terminology
+GCP,GCP,en,hi,Preserve system_design_cloud_devops terminology
+observability,observability,en,hi,Preserve system_design_cloud_devops terminology
+Prometheus,Prometheus,en,hi,Preserve system_design_cloud_devops terminology
+Grafana,Grafana,en,hi,Preserve system_design_cloud_devops terminology
+OpenTelemetry,OpenTelemetry,en,hi,Preserve system_design_cloud_devops terminology
+site reliability engineering,site reliability engineering,en,hi,Preserve system_design_cloud_devops terminology
+SRE,SRE,en,hi,Preserve system_design_cloud_devops terminology

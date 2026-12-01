@@ -1,0 +1,73 @@
+source_term,target_term,source_lang,target_lang,context_note
+cybersecurity,cybersecurity,en,hi,Preserve cybersecurity_networking terminology
+information security,information security,en,hi,Preserve cybersecurity_networking terminology
+cryptography,cryptography,en,hi,Preserve cybersecurity_networking terminology
+symmetric encryption,symmetric encryption,en,hi,Preserve cybersecurity_networking terminology
+asymmetric encryption,asymmetric encryption,en,hi,Preserve cybersecurity_networking terminology
+public key infrastructure,public key infrastructure,en,hi,Preserve cybersecurity_networking terminology
+PKI,PKI,en,hi,Preserve cybersecurity_networking terminology
+RSA,RSA,en,hi,Preserve cybersecurity_networking terminology
+AES,AES,en,hi,Preserve cybersecurity_networking terminology
+SHA-256,SHA-256,en,hi,Preserve cybersecurity_networking terminology
+hashing,hashing,en,hi,Preserve cybersecurity_networking terminology
+digital signature,digital signature,en,hi,Preserve cybersecurity_networking terminology
+SSL,SSL,en,hi,Preserve cybersecurity_networking terminology
+TLS,TLS,en,hi,Preserve cybersecurity_networking terminology
+HTTPS,HTTPS,en,hi,Preserve cybersecurity_networking terminology
+end-to-end encryption,end-to-end encryption,en,hi,Preserve cybersecurity_networking terminology
+zero-trust architecture,zero-trust architecture,en,hi,Preserve cybersecurity_networking terminology
+authentication,authentication,en,hi,Preserve cybersecurity_networking terminology
+authorization,authorization,en,hi,Preserve cybersecurity_networking terminology
+multi-factor authentication,multi-factor authentication,en,hi,Preserve cybersecurity_networking terminology
+MFA,MFA,en,hi,Preserve cybersecurity_networking terminology
+OAuth,OAuth,en,hi,Preserve cybersecurity_networking terminology
+OpenID Connect,OpenID Connect,en,hi,Preserve cybersecurity_networking terminology
+JWT,JWT,en,hi,Preserve cybersecurity_networking terminology
+JSON Web Token,JSON Web Token,en,hi,Preserve cybersecurity_networking terminology
+single sign-on,single sign-on,en,hi,Preserve cybersecurity_networking terminology
+SSO,SSO,en,hi,Preserve cybersecurity_networking terminology
+role-based access control,role-based access control,en,hi,Preserve cybersecurity_networking terminology
+RBAC,RBAC,en,hi,Preserve cybersecurity_networking terminology
+SQL injection,SQL injection,en,hi,Preserve cybersecurity_networking terminology
+cross-site scripting,cross-site scripting,en,hi,Preserve cybersecurity_networking terminology
+XSS,XSS,en,hi,Preserve cybersecurity_networking terminology
+CSRF,CSRF,en,hi,Preserve cybersecurity_networking terminology
+DDoS attack,DDoS attack,en,hi,Preserve cybersecurity_networking terminology
+man-in-the-middle attack,man-in-the-middle attack,en,hi,Preserve cybersecurity_networking terminology
+phishing,phishing,en,hi,Preserve cybersecurity_networking terminology
+ransomware,ransomware,en,hi,Preserve cybersecurity_networking terminology
+malware,malware,en,hi,Preserve cybersecurity_networking terminology
+zero-day vulnerability,zero-day vulnerability,en,hi,Preserve cybersecurity_networking terminology
+penetration testing,penetration testing,en,hi,Preserve cybersecurity_networking terminology
+VAPT,VAPT,en,hi,Preserve cybersecurity_networking terminology
+firewall,firewall,en,hi,Preserve cybersecurity_networking terminology
+web application firewall,web application firewall,en,hi,Preserve cybersecurity_networking terminology
+WAF,WAF,en,hi,Preserve cybersecurity_networking terminology
+IDS,IDS,en,hi,Preserve cybersecurity_networking terminology
+IPS,IPS,en,hi,Preserve cybersecurity_networking terminology
+SIEM,SIEM,en,hi,Preserve cybersecurity_networking terminology
+SOC,SOC,en,hi,Preserve cybersecurity_networking terminology
+VPN,VPN,en,hi,Preserve cybersecurity_networking terminology
+SSH,SSH,en,hi,Preserve cybersecurity_networking terminology
+OSI model,OSI model,en,hi,Preserve cybersecurity_networking terminology
+TCP/IP,TCP/IP,en,hi,Preserve cybersecurity_networking terminology
+UDP,UDP,en,hi,Preserve cybersecurity_networking terminology
+IP address,IP address,en,hi,Preserve cybersecurity_networking terminology
+IPv4,IPv4,en,hi,Preserve cybersecurity_networking terminology
+IPv6,IPv6,en,hi,Preserve cybersecurity_networking terminology
+subnet mask,subnet mask,en,hi,Preserve cybersecurity_networking terminology
+CIDR,CIDR,en,hi,Preserve cybersecurity_networking terminology
+DNS,DNS,en,hi,Preserve cybersecurity_networking terminology
+DHCP,DHCP,en,hi,Preserve cybersecurity_networking terminology
+ARP,ARP,en,hi,Preserve cybersecurity_networking terminology
+BGP,BGP,en,hi,Preserve cybersecurity_networking terminology
+OSPF,OSPF,en,hi,Preserve cybersecurity_networking terminology
+MAC address,MAC address,en,hi,Preserve cybersecurity_networking terminology
+VLAN,VLAN,en,hi,Preserve cybersecurity_networking terminology
+NAT,NAT,en,hi,Preserve cybersecurity_networking terminology
+router,router,en,hi,Preserve cybersecurity_networking terminology
+network switch,network switch,en,hi,Preserve cybersecurity_networking terminology
+packet switching,packet switching,en,hi,Preserve cybersecurity_networking terminology
+bandwidth,bandwidth,en,hi,Preserve cybersecurity_networking terminology
+jitter,jitter,en,hi,Preserve cybersecurity_networking terminology
+packet loss,packet loss,en,hi,Preserve cybersecurity_networking terminology

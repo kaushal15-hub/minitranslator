@@ -1,0 +1,70 @@
+source_term,target_term,source_lang,target_lang,context_note
+embedded systems,embedded systems,en,hi,Preserve electronics_vlsi_embedded terminology
+microcontroller,microcontroller,en,hi,Preserve electronics_vlsi_embedded terminology
+microprocessor,microprocessor,en,hi,Preserve electronics_vlsi_embedded terminology
+system on chip,system on chip,en,hi,Preserve electronics_vlsi_embedded terminology
+SoC,SoC,en,hi,Preserve electronics_vlsi_embedded terminology
+FPGA,FPGA,en,hi,Preserve electronics_vlsi_embedded terminology
+ASIC,ASIC,en,hi,Preserve electronics_vlsi_embedded terminology
+VLSI,VLSI,en,hi,Preserve electronics_vlsi_embedded terminology
+CMOS,CMOS,en,hi,Preserve electronics_vlsi_embedded terminology
+MOSFET,MOSFET,en,hi,Preserve electronics_vlsi_embedded terminology
+BJT,BJT,en,hi,Preserve electronics_vlsi_embedded terminology
+semiconductor,semiconductor,en,hi,Preserve electronics_vlsi_embedded terminology
+wafer fabrication,wafer fabrication,en,hi,Preserve electronics_vlsi_embedded terminology
+photolithography,photolithography,en,hi,Preserve electronics_vlsi_embedded terminology
+Verilog,Verilog,en,hi,Preserve electronics_vlsi_embedded terminology
+VHDL,VHDL,en,hi,Preserve electronics_vlsi_embedded terminology
+SystemVerilog,SystemVerilog,en,hi,Preserve electronics_vlsi_embedded terminology
+RTL design,RTL design,en,hi,Preserve electronics_vlsi_embedded terminology
+logic synthesis,logic synthesis,en,hi,Preserve electronics_vlsi_embedded terminology
+static timing analysis,static timing analysis,en,hi,Preserve electronics_vlsi_embedded terminology
+clock tree synthesis,clock tree synthesis,en,hi,Preserve electronics_vlsi_embedded terminology
+flip-flop,flip-flop,en,hi,Preserve electronics_vlsi_embedded terminology
+multiplexer,multiplexer,en,hi,Preserve electronics_vlsi_embedded terminology
+combinational logic,combinational logic,en,hi,Preserve electronics_vlsi_embedded terminology
+sequential logic,sequential logic,en,hi,Preserve electronics_vlsi_embedded terminology
+finite state machine,finite state machine,en,hi,Preserve electronics_vlsi_embedded terminology
+FSM,FSM,en,hi,Preserve electronics_vlsi_embedded terminology
+ALU,ALU,en,hi,Preserve electronics_vlsi_embedded terminology
+instruction set architecture,instruction set architecture,en,hi,Preserve electronics_vlsi_embedded terminology
+RISC-V,RISC-V,en,hi,Preserve electronics_vlsi_embedded terminology
+ARM Cortex,ARM Cortex,en,hi,Preserve electronics_vlsi_embedded terminology
+pipelining,pipelining,en,hi,Preserve electronics_vlsi_embedded terminology
+interrupt,interrupt,en,hi,Preserve electronics_vlsi_embedded terminology
+ISR,ISR,en,hi,Preserve electronics_vlsi_embedded terminology
+DMA,DMA,en,hi,Preserve electronics_vlsi_embedded terminology
+direct memory access,direct memory access,en,hi,Preserve electronics_vlsi_embedded terminology
+PWM,PWM,en,hi,Preserve electronics_vlsi_embedded terminology
+pulse width modulation,pulse width modulation,en,hi,Preserve electronics_vlsi_embedded terminology
+ADC,ADC,en,hi,Preserve electronics_vlsi_embedded terminology
+DAC,DAC,en,hi,Preserve electronics_vlsi_embedded terminology
+UART,UART,en,hi,Preserve electronics_vlsi_embedded terminology
+SPI,SPI,en,hi,Preserve electronics_vlsi_embedded terminology
+I2C,I2C,en,hi,Preserve electronics_vlsi_embedded terminology
+CAN bus,CAN bus,en,hi,Preserve electronics_vlsi_embedded terminology
+USB protocol,USB protocol,en,hi,Preserve electronics_vlsi_embedded terminology
+RTOS,RTOS,en,hi,Preserve electronics_vlsi_embedded terminology
+real-time operating system,real-time operating system,en,hi,Preserve electronics_vlsi_embedded terminology
+watchdog timer,watchdog timer,en,hi,Preserve electronics_vlsi_embedded terminology
+firmware,firmware,en,hi,Preserve electronics_vlsi_embedded terminology
+bootloader,bootloader,en,hi,Preserve electronics_vlsi_embedded terminology
+PCB design,PCB design,en,hi,Preserve electronics_vlsi_embedded terminology
+schematic capture,schematic capture,en,hi,Preserve electronics_vlsi_embedded terminology
+oscilloscope,oscilloscope,en,hi,Preserve electronics_vlsi_embedded terminology
+logic analyzer,logic analyzer,en,hi,Preserve electronics_vlsi_embedded terminology
+multimeter,multimeter,en,hi,Preserve electronics_vlsi_embedded terminology
+digital signal processing,digital signal processing,en,hi,Preserve electronics_vlsi_embedded terminology
+DSP,DSP,en,hi,Preserve electronics_vlsi_embedded terminology
+Fourier transform,Fourier transform,en,hi,Preserve electronics_vlsi_embedded terminology
+FFT,FFT,en,hi,Preserve electronics_vlsi_embedded terminology
+Nyquist rate,Nyquist rate,en,hi,Preserve electronics_vlsi_embedded terminology
+low-pass filter,low-pass filter,en,hi,Preserve electronics_vlsi_embedded terminology
+high-pass filter,high-pass filter,en,hi,Preserve electronics_vlsi_embedded terminology
+band-pass filter,band-pass filter,en,hi,Preserve electronics_vlsi_embedded terminology
+operational amplifier,operational amplifier,en,hi,Preserve electronics_vlsi_embedded terminology
+op-amp,op-amp,en,hi,Preserve electronics_vlsi_embedded terminology
+Internet of Things,Internet of Things,en,hi,Preserve electronics_vlsi_embedded terminology
+IoT,IoT,en,hi,Preserve electronics_vlsi_embedded terminology
+MQTT,MQTT,en,hi,Preserve electronics_vlsi_embedded terminology
+edge computing,edge computing,en,hi,Preserve electronics_vlsi_embedded terminology

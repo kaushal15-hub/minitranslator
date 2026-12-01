@@ -1,21 +1,22 @@
-import re
+﻿import re
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.models.classroom import Domain
 from app.models.glossary import GlossaryTerm
+from app.services.master_terms import get_preserved_terms_for_domain
 
 
 class DomainGlossaryMatcher:
     """Fast in-memory terminology matcher and placeholder protector."""
 
     def __init__(self, term_map: dict[str, str]) -> None:
-        # term_map: {normalized_source_term: target_term}
         self._term_map = term_map
         if term_map:
             sorted_terms = sorted(term_map.keys(), key=len, reverse=True)
-            pattern = r"\b(" + "|".join(re.escape(t) for t in sorted_terms) + r")\b"
+            pattern = r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(t) for t in sorted_terms) + r")(?![A-Za-z0-9_])"
             self._regex: re.Pattern[str] | None = re.compile(pattern, re.IGNORECASE)
         else:
             self._regex = None
@@ -28,14 +29,30 @@ class DomainGlossaryMatcher:
         source_lang: str,
         target_lang: str,
     ) -> "DomainGlossaryMatcher":
-        rows = db.execute(
+        domain = db.get(Domain, domain_id)
+        merged = get_preserved_terms_for_domain(domain.slug if domain else None)
+
+        preserved_rows = db.execute(
+            select(GlossaryTerm.source_term_normalized, GlossaryTerm.target_term).where(
+                GlossaryTerm.domain_id == domain_id,
+                GlossaryTerm.source_lang == source_lang.lower().strip(),
+            )
+        ).all()
+        for norm, target in preserved_rows:
+            if norm == target.lower().strip():
+                merged[norm] = target
+
+        lang_rows = db.execute(
             select(GlossaryTerm.source_term_normalized, GlossaryTerm.target_term).where(
                 GlossaryTerm.domain_id == domain_id,
                 GlossaryTerm.source_lang == source_lang.lower().strip(),
                 GlossaryTerm.target_lang == target_lang.lower().strip(),
             )
         ).all()
-        return cls({norm: target for norm, target in rows})
+        for norm, target in lang_rows:
+            merged[norm] = target
+
+        return cls(merged)
 
     def find_matches(self, text: str) -> list[dict[str, str]]:
         if not self._regex or not text:
@@ -46,11 +63,10 @@ class DomainGlossaryMatcher:
             key = match.group(0).lower()
             if key not in seen:
                 seen.add(key)
-                matches.append({"source": match.group(0), "target": self._term_map[key]})
+                matches.append({"source": self._term_map[key], "target": self._term_map[key]})
         return matches
 
     def mask_terms(self, text: str) -> tuple[str, dict[str, str]]:
-        """Replace matched domain terms with numeric placeholders before MT."""
         if not self._regex or not text:
             return text, {}
 
@@ -69,8 +85,9 @@ class DomainGlossaryMatcher:
 
     @staticmethod
     def restore_terms(translated_text: str, placeholders: dict[str, str]) -> str:
-        """Restore protected placeholders with exact domain target terms."""
         result = translated_text
         for token, target_term in placeholders.items():
-            result = result.replace(token, target_term)
+            idx = token.replace("__TERM_", "").replace("__", "")
+            fuzzy = re.compile(rf"__\s*TERM\s*_\s*{idx}\s*__", flags=re.IGNORECASE)
+            result = fuzzy.sub(target_term, result)
         return result
